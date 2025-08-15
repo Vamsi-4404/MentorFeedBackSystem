@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Give Feedback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Feedback Page Layout */
+.feedback-container {
+  max-width: 700px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.feedback-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #007acc;
+}
+
+/* Question Style */
+.question {
+  margin-bottom: 25px;
+}
+
+.question label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+/* Star Rating */
+.stars {
+  display: flex;
+  gap: 5px;
+}
+
+.stars input[type="radio"] {
+  display: none;
+}
+
+.stars label {
+  font-size: 24px;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.stars input[type="radio"]:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label {
+  color: #f7b500;
+}
+
+/* Submit Button */
+.submit-btn {
+  display: block;
+  width: 100%;
+  background-color: #007acc;
+  color: white;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+  background-color: #005f9e;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .feedback-container {
+    padding: 20px;
+    margin: 20px;
+  }
+
+  .stars label {
+    font-size: 20px;
+  }
+
+  .submit-btn {
+    font-size: 15px;
+    padding: 10px;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <div class="feedback-container">
+        <h2>Feedback Form for {{ mentor_name }}</h2>
+        <form method="POST" action="{{ url_for('give_feedback', faculty_email=faculty_email) }}">
+            <input type="hidden" name="faculty_email" value="{{ faculty_email }}">
+
+            {% set questions = [
+                "How clearly does the mentor explain complex concepts?",
+                "How effectively does the mentor engage with students during sessions?",
+                "How approachable is the mentor when students need help or clarification?",
+                "How punctual and regular is the mentor in taking scheduled classes?",
+                "How well does the mentor cover the syllabus within the time frame?",
+                "How well does the mentor use examples or practical scenarios?",
+                "How supportive is the mentor in academic and career-related guidance?",
+                "How organized and structured are the mentor’s sessions?",
+                "How satisfied are you with the mentor’s responsiveness to your queries?",
+                "Overall, how would you rate this mentor’s effectiveness and support?"
+            ] %}
+
+            {% for i in range(1, 11) %}
+                <div class="question">
+                    <label for="q{{i}}">Q{{i}}: {{ questions[i-1] }}</label>
+                    <div class="stars">
+                        {% for star in range(1, 6) %}
+                            <input type="radio" id="q{{i}}_{{star}}" name="q{{i}}" value="{{star}}" required>
+                            <label for="q{{i}}_{{star}}">★</label>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+<div class="form-group">
+  <label for="comment">Additional Comments (optional):</label>
+  <textarea class="form-control" id="comment" name="comment" rows="4" placeholder="Write any suggestions or feedback..." style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; resize: vertical;"></textarea>
+</div>
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+    </div>
+</body>
+</html>

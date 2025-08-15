@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Faculty Info</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Faculty List</h2>
+    <div class="card-container">
+      {% for f in faculty %}
+        <div class="card">
+          <img src="{{ url_for('static', filename=f[3]) }}" alt="Photo">
+          <h3>{{ f[1] }}</h3>
+          <p>Email: {{ f[2] }}</p>
+          <p>Course: {{ f[4] }}</p>
+          <p>Experience: {{ f[5] }}</p>
+          <p>Expertise: {{ f[6] }}</p>
+          <a href="{{ url_for('give_feedback', faculty_email=f[2]) }}" class="btn">Give Feedback</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

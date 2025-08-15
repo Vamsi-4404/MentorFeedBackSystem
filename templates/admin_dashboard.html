@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+        }
+
+        .top-bar h1 {
+    margin: 0;
+    font-size: 24px;
+    color: white; /* ✅ This makes the heading white */
+}
+
+
+        .top-bar .logout-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logout-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .flashes {
+            margin: 10px auto;
+            width: 90%;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .flashes li {
+            color: green;
+            list-style: none;
+            margin-bottom: 10px;
+        }
+
+        .faculty-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 2rem;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        .card img {
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            margin: 10px 0 5px 0;
+        }
+
+        .card button {
+            margin-top: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <div class="top-bar">
+        <h1>Welcome to Admin Dashboard</h1>
+        <div class="logout-section">
+            <span>Hello, {{ session['user_name'] }}</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flashes">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Faculty Feedback Cards -->
+    <div class="faculty-cards">
+        {% if faculty_feedback %}
+            {% for faculty in faculty_feedback %}
+                <div class="card">
+                    <img src="{{ faculty['photo'] }}" alt="Faculty Photo" width="100" height="100">
+                    <h3>{{ faculty['name'] }}</h3>
+                    <p><strong>Email:</strong> {{ faculty['email'] }}</p>
+                    <p><strong>Course:</strong> {{ faculty['course'] }}</p>
+                    <p><strong>Experience:</strong> {{ faculty['experience'] }} </p>
+                    <p><strong>Expertise:</strong> {{ faculty['expertise'] }}</p>
+                    <p><strong>Average Feedback:</strong> {{ faculty['average_percent'] }}%</p>
+                    <p><strong>Total Feedback Count:</strong> {{ faculty['total_feedbacks'] }}</p>
+                    <form action="{{ url_for('send_summary', faculty_email=faculty['email']) }}" method="POST">
+                        <button type="submit">Send Summary</button>
+                    </form>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No faculty feedback available yet.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>
